@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Delivery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      width: 400px;
+    }
+    h2 { text-align: center; color: #333; }
+    label { display: block; margin: 10px 0 5px; }
+    input {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    button {
+      background-color: #dc3545;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 20px;
+      width: 100%;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Delete Delivery</h2>
+    <form id="deleteForm">
+      <label for="trackingId">Enter Tracking ID:</label>
+      <input type="text" id="trackingId" placeholder="e.g. TRK1234" required>
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+
+  <script src="js/delete.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Delivery Tracking Dashboard</h2>
+    <button onclick="go('add.html')">➕ Add Delivery</button>
+    <button onclick="go('update.html')">✏️ Update Delivery</button>
+    <button onclick="go('delete.html')">🗑️ Delete Delivery</button>
+    <button onclick="go('viewall.html')">📦 View All Deliveries</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <script>
+    function go(page) {
+      window.location.href = page;
+    }
+    function logout() {
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

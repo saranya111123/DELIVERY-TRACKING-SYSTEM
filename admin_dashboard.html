@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    .btn-container {
+      margin-top: 30px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, Admin 👩‍💼</h1>
+  <h3>Manage Deliveries</h3>
+
+  <div class="btn-container">
+    <button onclick="window.location.href='add.html'">➕ Add Delivery</button>
+    <button onclick="window.location.href='update.html'">✏️ Update Delivery</button>
+    <button onclick="window.location.href='track.html'">📦 Track Delivery</button>
+    <button onclick="window.location.href='delete.html'">🗑️ Delete Delivery</button>
+    <button onclick="window.location.href='viewAll.html'">📋 View All Deliveries</button>
+  </div>
+
+  <br>
+  <button style="background:#dc3545" onclick="logout()">🚪 Logout</button>
+
+  <script>
+    function logout() {
+      alert("Logged out successfully");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

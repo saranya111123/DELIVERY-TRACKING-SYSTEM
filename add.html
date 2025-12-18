@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Delivery</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url('https://images.unsplash.com/photo-1605902711622-cfb43c4437d1?auto=format&fit=crop&w=1740&q=80') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: #333;
+    }
+
+    /* Soft dark overlay for text readability */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      width: 400px;
+      max-width: 95%;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #005b96;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #222;
+      font-size: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #005b96;
+      outline: none;
+      box-shadow: 0 0 8px rgba(0, 91, 150, 0.4);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: #005b96;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #003f63;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    /* 🔹 Responsive Styling */
+    @media (max-width: 600px) {
+      .container {
+        width: 100%;
+        padding: 25px 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      input, button {
+        font-size: 14px;
+      }
+
+      label {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📦 Add New Delivery</h2>
+
+    <form id="addForm">
+      <label>Tracking ID:</label>
+      <input type="text" id="trackingId" required>
+
+      <label>Customer Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Address:</label>
+      <input type="text" id="address" required>
+
+      <label>Contact Number:</label>
+      <input type="text" id="contactNumber" required>
+
+      <label>Delivery Person Name:</label>
+      <input type="text" id="deliveryPerson" required>
+
+      <label>Delivery Person Contact:</label>
+      <input type="text" id="deliveryContact" required>
+
+      <button type="submit">Add Delivery</button>
+    </form>
+
+    <div class="footer">🚚 Delivery Tracking System</div>
+  </div>
+
+  <script>
+    document.getElementById("addForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const deliveryData = {
+        trackingId: document.getElementById("trackingId").value,
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        contactNumber: document.getElementById("contactNumber").value,
+        deliveryPerson: document.getElementById("deliveryPerson").value,
+        deliveryContact: document.getElementById("deliveryContact").value,
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/api/delivery/add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(deliveryData),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("✅ Delivery added successfully!");
+          document.getElementById("addForm").reset();
+        } else {
+          alert("❌ Error: " + data.message);
+        }
+      } catch (error) {
+        alert("⚠️ Server error: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>
